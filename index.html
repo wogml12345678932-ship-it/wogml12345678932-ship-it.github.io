@@ -58,6 +58,7 @@ p{margin:0 0 12px}
 .vid{aspect-ratio:16/9;width:100%;border:0;border-radius:14px;background:#000;display:block}
 .vids figure{margin:0}
 .vids figcaption{font-weight:800;margin-top:10px}
+.vidhint{display:none}
 
 /* nav */
 nav{position:fixed;top:0;left:0;right:0;z-index:20;color:#fff;background-color:transparent;background-image:linear-gradient(to bottom,rgba(0,0,0,.45),transparent);transition:background-color .3s,box-shadow .3s}
@@ -253,7 +254,14 @@ footer a{color:#fff}
  .vnav button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
  .vgrid{columns:auto;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-16px;padding:0 16px 8px;scrollbar-width:none;align-items:flex-start}
  .vgrid::-webkit-scrollbar{display:none}
+ .vgrid{transition:height .3s ease;overflow-y:hidden}
  .v{flex:0 0 86%;scroll-snap-align:center;margin:0}
+ .v img{aspect-ratio:16/10;object-fit:cover}
+ .vids{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:calc(-1*max(5vw,16px));padding:0 max(5vw,16px) 8px;scrollbar-width:none}
+ .vids::-webkit-scrollbar{display:none}
+ .vids figure{flex:0 0 86%;scroll-snap-align:center}
+ .vidhint{display:block;margin:-12px 0 12px;font-size:14px;font-weight:700;color:var(--mute)}
+ #videos .btns .btn{width:100%}
  .cgrid{margin-inline:calc(-1*max(5vw,16px));gap:12px}
  .cgrid img{border-radius:0}
  .photo{aspect-ratio:16/9}
@@ -428,6 +436,7 @@ footer a{color:#fff}
  <div class="in">
   <h2>스피드를 올리는 방법</h2>
   <p class="lead">뷰티풀런 유튜브에 올린 훈련 영상입니다. 출발, 자세, 보폭을 어떻게 연습하는지 직접 보세요.</p>
+  <span class="vidhint">옆으로 넘겨서 영상 4개 보기</span>
   <div class="vids">
    <figure><iframe class="vid" src="https://www.youtube-nocookie.com/embed/YGAlkwjPMX8" title="뷰티풀런 스피드 훈련 영상 1" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>스피드 훈련 영상 1</figcaption></figure>
    <figure><iframe class="vid" src="https://www.youtube-nocookie.com/embed/7kfEGC9GE5s" title="뷰티풀런 스피드 훈련 영상 2" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>스피드 훈련 영상 2</figcaption></figure>
@@ -548,6 +557,13 @@ footer a{color:#fff}
  const vg=$('vg'),step=d=>{const c=vg.querySelector('.v');vg.scrollBy({left:d*(c?c.offsetWidth+12:300),behavior:'smooth'})};
  $('vp').addEventListener('click',()=>step(-1));$('vn').addEventListener('click',()=>step(1));
  vg.addEventListener('keydown',e=>{if(e.key=='ArrowLeft')step(-1);if(e.key=='ArrowRight')step(1)});vg.tabIndex=0;
+ /* 휴대폰: 후기 칸 높이를 지금 보이는 후기에 맞춤 (짧은 후기 아래 빈 공간 없앰) */
+ const fit=()=>{if(getComputedStyle(vg).display!=='flex'){vg.style.height='';return}
+  const m=vg.scrollLeft+vg.clientWidth/2;let best=null,dd=1e9;
+  vg.querySelectorAll('.v').forEach(c=>{const x=Math.abs(c.offsetLeft+c.offsetWidth/2-m);if(x<dd){dd=x;best=c}});
+  if(best)vg.style.height=(best.offsetHeight+8)+'px'};
+ let ft;vg.addEventListener('scroll',()=>{clearTimeout(ft);ft=setTimeout(fit,80)},{passive:true});
+ addEventListener('resize',fit);addEventListener('load',fit);vg.querySelectorAll('img').forEach(i=>i.addEventListener('load',fit));fit();
 
  /* 메인 영상: 파일을 clips 폴더에 넣고 아래 목록에 추가하면 10초씩 돌아가며 재생 */
  const clips=[
