@@ -60,8 +60,8 @@ p{margin:0 0 12px}
 .vids figcaption{font-weight:800;margin-top:10px}
 
 /* nav */
-nav{position:fixed;top:0;left:0;right:0;z-index:20;color:#fff;background:linear-gradient(to bottom,rgba(0,0,0,.45),transparent);transition:background-color .3s,box-shadow .3s}
-nav.solid{background:rgba(20,20,20,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;color:#fff;background-color:transparent;background-image:linear-gradient(to bottom,rgba(0,0,0,.45),transparent);transition:background-color .3s,box-shadow .3s}
+nav.solid{background-color:var(--red);background-image:none;box-shadow:0 2px 12px rgba(0,0,0,.18)}
 nav .logo,nav .links a{text-shadow:0 1px 4px rgba(0,0,0,.35)}
 nav .in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,16px);max-width:none}
 .logo{font-weight:900;font-size:20px;text-decoration:none;display:flex;align-items:center;gap:8px}
