@@ -317,7 +317,7 @@ main .sec .pdk{margin:0 0 14px;font-size:clamp(18px,2vw,22px);font-weight:800;co
 main .pbody>.btn{justify-self:start;margin-top:0}
 @media(min-width:900px){main .pbody{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:56px}main .sec.wide,main .pbody>.btn{grid-column:1/-1}}
 @media(max-width:699px){main .pdimg{aspect-ratio:4/3;border-radius:0}main .pbody>.btn{justify-self:stretch}}
-main .pdimg img[src*="program-kids"]{object-position:center 15%}
+main .pdimg:has(img[src*="kids-duo"]){aspect-ratio:3/2}
 @media(min-width:700px){main .star li img{aspect-ratio:4/3}}
 main .flow li{font-size:16px}
 @media(min-width:900px){main .flow li{font-size:17px}main .chipsx span{font-size:15px}}
