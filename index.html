@@ -147,9 +147,17 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 .p .btn{margin-top:auto;align-self:flex-start;min-height:46px;font-size:15px}
 
 /* program detail */
+.pdtabs{display:flex;gap:8px;margin:0 0 28px;overflow-x:auto;scrollbar-width:none}
+.pdtabs::-webkit-scrollbar{display:none}
+.pdtabs button{flex:0 0 auto;font:inherit;font-size:16px;font-weight:700;padding:12px 22px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ink,#111);cursor:pointer}
+.pdtabs button[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
+.pdtabs button:focus-visible{outline:3px solid #e2554a;outline-offset:2px}
 .pd{display:grid;gap:56px}
+.pdi[hidden]{display:none}
+.p .more{display:block;margin-top:10px;text-align:center;font-size:15px;font-weight:700;color:var(--red);text-decoration:none}
+@media(max-width:699px){.pdtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.pdtabs button{padding:12px 4px;font-size:14px}}
 .pdi{display:grid;gap:24px;align-items:start}
-@media(min-width:900px){.pdi{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px}.pdi:nth-child(even) .pdimg{order:2}}
+@media(min-width:900px){.pdi{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px}}
 .pdimg{border-radius:20px;overflow:hidden;aspect-ratio:3/2;background:var(--pale)}
 .pdimg img{width:100%;height:100%;object-fit:cover}
 .pdimg.empty{display:grid;place-items:center;border:2px dashed var(--line);color:var(--mute);font-size:14px}
@@ -425,6 +433,7 @@ footer a{color:#fff}
      <p class="for">축구·야구·농구 등 종목 선수, 체대 입시생</p>
      <ul><li>첫 스텝 반응과 가속</li><li>방향 전환 속도</li><li>각 종목에 맞는 달리기 자세</li></ul>
      <a class="btn b-red" href="#contact" data-p="스피드트레이닝">프로그램 상담하기</a>
+     <a class="more" href="#detail" data-tab="speed">자세히 보기 →</a>
     </div>
    </article>
    <article class="p">
@@ -433,6 +442,7 @@ footer a{color:#fff}
      <p class="for">육상부·대회 출전, 육상 진학을 준비하는 학생</p>
      <ul><li>종목별 기술 훈련</li><li>대회 대비 기록 관리</li><li>육상선수 출신 코치의 실전 트레이닝</li></ul>
      <a class="btn b-red" href="#contact" data-p="전문육상선수반">프로그램 상담하기</a>
+     <a class="more" href="#detail" data-tab="elite">자세히 보기 →</a>
     </div>
    </article>
    <article class="p">
@@ -441,6 +451,7 @@ footer a{color:#fff}
      <p class="for">달리기를 좋아하게 만들고 싶은 초등학생</p>
      <ul><li>바른 달리기 자세 익히기</li><li>운동회·체육 시간 자신감</li><li>놀이처럼 즐기는 기초 체력</li></ul>
      <a class="btn b-red" href="#contact" data-p="초등 취미반">프로그램 상담하기</a>
+     <a class="more" href="#detail" data-tab="kids">자세히 보기 →</a>
     </div>
    </article>
   </div>
@@ -451,8 +462,13 @@ footer a{color:#fff}
  <div class="in">
   <h2>프로그램 자세히 보기</h2>
   <p class="lead">어떤 학생이, 무엇을, 어떻게 배우는지 프로그램별로 정리했습니다.</p>
+  <div class="pdtabs" role="tablist" aria-label="프로그램 선택">
+   <button type="button" role="tab" id="tab-speed" aria-controls="pd-speed" aria-selected="true">스피드트레이닝</button>
+   <button type="button" role="tab" id="tab-elite" aria-controls="pd-elite" aria-selected="false">전문육상선수반</button>
+   <button type="button" role="tab" id="tab-kids" aria-controls="pd-kids" aria-selected="false">초등 취미반</button>
+  </div>
   <div class="pd">
-  <article class="pdi">
+  <article class="pdi" id="pd-speed" role="tabpanel" aria-labelledby="tab-speed">
    <div class="pdimg"><img src="clips/program-speed.jpg" alt="스피드트레이닝 수업 모습" loading="lazy"></div>
    <div>
     <span class="pdtag">종목 선수 · 입시생</span>
@@ -469,7 +485,7 @@ footer a{color:#fff}
     <a class="btn b-red" href="#contact" data-p="스피드트레이닝">스피드트레이닝 상담하기</a>
    </div>
   </article>
-  <article class="pdi">
+  <article class="pdi" id="pd-elite" role="tabpanel" aria-labelledby="tab-elite" hidden>
    <div class="pdimg"><img src="clips/program-elite.jpg" alt="전문육상선수반 수업 모습" loading="lazy"></div>
    <div>
     <span class="pdtag">육상부 · 대회 준비</span>
@@ -487,7 +503,7 @@ footer a{color:#fff}
     <a class="btn b-red" href="#contact" data-p="전문육상선수반">전문육상선수반 상담하기</a>
    </div>
   </article>
-  <article class="pdi">
+  <article class="pdi" id="pd-kids" role="tabpanel" aria-labelledby="tab-kids" hidden>
    <div class="pdimg"><img src="clips/program-kids.jpg" alt="웃으며 달리는 초등 취미반 학생" loading="lazy"></div>
    <div>
     <span class="pdtag">초등학생</span>
@@ -699,6 +715,15 @@ footer a{color:#fff}
 </script>
 <script>
 (()=>{const n=document.querySelector('nav'),f=()=>n.classList.toggle('solid',scrollY>40);addEventListener('scroll',f,{passive:true});f()})();
+</script>
+<script>
+{
+ const tabs=[...document.querySelectorAll('.pdtabs [role=tab]')];
+ const show=key=>tabs.forEach(t=>{const on=t.id==='tab-'+key;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on});
+ tabs.forEach((t,i)=>{t.addEventListener('click',()=>show(t.id.slice(4)));t.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const n=tabs[(i+d+tabs.length)%tabs.length];n.focus();show(n.id.slice(4))}})});
+ document.querySelectorAll('a[data-tab]').forEach(a=>a.addEventListener('click',()=>show(a.dataset.tab)));
+ show('speed');
+}
 </script>
 </body>
 </html>
