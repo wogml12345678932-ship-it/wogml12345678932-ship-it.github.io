@@ -1,9 +1,9 @@
 /* 방문자 수·버튼 클릭 기록 (구글 애널리틱스 GA4)
    - 결과는 analytics.google.com 에서 사장님 구글 계정으로만 볼 수 있습니다.
-   - GA_ID 에 구글 태그 ID를 넣으면 기록이 시작됩니다. 비어 있으면 아무것도 하지 않습니다.
+   - 구글 태그 자체는 각 페이지 <head> 맨 위에 있습니다. 이 파일은 버튼 클릭 기록과 '내 기기 제외' 안내를 맡습니다.
    - 내 방문 제외: 내 휴대폰·컴퓨터에서 btrun.co.kr/?me=1 을 한 번 열면 그 기기(브라우저)의 방문은 기록하지 않습니다.
      (다시 기록하려면 btrun.co.kr/?me=0)
-   - 자동 프로그램(사이트 점검·작업용 브라우저 등)의 방문도 기록하지 않습니다. */
+ */
 (function () {
   var GA_ID = 'GTM-PQKQK6DR';
 
@@ -23,16 +23,9 @@
     if (q === '0') { localStorage.removeItem('btrun_me'); note('이 기기의 방문을 다시 기록합니다.'); }
     if (localStorage.getItem('btrun_me')) return;
   } catch (e) {}
-  if (navigator.webdriver || /HeadlessChrome|bot|crawl|spider|Yeti/i.test(navigator.userAgent)) return;
   if (!GA_ID) return;
 
-  var s = document.createElement('script');
-  s.async = true;
-  s.src = 'https://www.googletagmanager.com/gtm.js?id=' + GA_ID;
-  document.head.appendChild(s);
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = function () { dataLayer.push(arguments); };
-  gtag('js', new Date());
+  if (!window.gtag) return;
 
   /* 버튼 종류 → 이벤트 이름 (구글 애널리틱스 '이벤트' 화면에 이 이름으로 보입니다) */
   function kind(el) {
