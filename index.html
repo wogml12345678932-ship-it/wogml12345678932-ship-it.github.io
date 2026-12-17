@@ -170,8 +170,13 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 .star{border:2px solid var(--red);border-radius:16px;padding:16px 18px;background:light-dark(#fbf3f2,#241a19);display:grid;gap:10px}
 .star h4{margin:0;font-size:16px;font-weight:800;display:flex;align-items:center;gap:6px}
 .star h4::before{content:"★";color:var(--acc)}
-.star ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
-.star li{display:grid;gap:2px;font-size:14px}.star li b{font-size:15px}
+.star ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.star li{display:grid;gap:8px;align-content:start}
+.star li img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
+.star li div{display:grid;gap:2px}
+.star li em{font-style:normal;font-size:12px;font-weight:800;color:#fff;background:var(--red);border-radius:6px;padding:2px 7px;justify-self:start}
+.star li b{font-size:15px;line-height:1.35}.star li span{font-size:13px;color:var(--mute)}
+@media(max-width:699px){.star ul{grid-template-columns:minmax(0,1fr)}.star li{grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center}}
 .recs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .recs figure{margin:0;display:grid;gap:4px;font-size:12px;color:var(--mute);text-align:center}
 .recs .ph{aspect-ratio:3/4;border:2px dashed var(--line);border-radius:12px;display:grid;place-items:center;background:var(--pale)}
@@ -453,14 +458,11 @@ footer a{color:#fff}
     <h3>스피드트레이닝</h3>
     <p class="pdfor">축구·야구·농구 등 종목 선수, 체대 입시생</p>
     <div class="pdk">대상 종목</div>
-    <div class="chipsx"><span>축구</span><span>야구</span><span>농구</span><span><span class="need">그 외 종목</span></span></div>
+    <div class="chipsx"><span>축구</span><span>야구</span><span>농구</span><span>철인3종</span><span>육상</span><span><span class="need">그 외 종목</span></span></div>
     <div class="pdk">이렇게 수업해요</div>
     <ol class="flow"><li>첫 수업에 달리기 기록 측정</li><li>첫 스텝 반응과 가속</li><li>방향 전환 속도</li><li>각 종목에 맞는 달리기 자세</li><li>정기 재측정으로 처음 기록과 비교</li></ol>
-    <div class="pdk">프로팀 · 국가대표 발탁</div>
-    <div class="star"><h4>이 수업을 거쳐 간 선수들</h4><ul>
-     <li><b><span class="need">선수 1: 국가대표 발탁 / 종목</span></b><span class="need">발탁 연도 · 소속 · 한 줄 설명</span></li>
-     <li><b><span class="need">선수 2: 프로팀 입단 / 팀 이름</span></b><span class="need">입단 연도 · 종목 · 한 줄 설명</span></li>
-    </ul></div>
+    <div class="pdk">프로팀 · 국가대표 · 신기록</div>
+    <div class="star"><h4>뷰티풀런에서 훈련한 선수들</h4><ul><li><img src="clips/case-baseball.jpg" alt="야구 타석에 선 김동영 선수" loading="lazy"><div><em>KT 위즈 프로팀 입단</em><b>김동영 선수</b><span>공주고 · 야구</span></div></li><li><img src="clips/case-triathlon.jpg" alt="시상대에 선 박서은 선수와 코치" loading="lazy"><div><em>국가대표 선발</em><b>박서은 선수</b><span>철인3종</span></div></li><li><img src="clips/case-record.jpg" alt="트랙을 걷는 정수효 가이드러너와 김초롱 선수" loading="lazy"><div><em>한국신기록 경신</em><b>정수효(가이드러너) · 김초롱 선수</b><span>100m 11.74 · 200m 24.51</span></div></li></ul></div>
     <div class="pdk">성공사례</div>
     <div class="cases"><div class="case"><b><span class="need">사례 1: 학교·학년 / 종목</span></b><em><span class="need">○○초 → ○○초</span></em><span><span class="need">기간 · 한 줄 설명</span></span></div><div class="case"><b><span class="need">사례 2: 학교·학년 / 종목</span></b><em><span class="need">○○초 → ○○초</span></em><span><span class="need">기간 · 한 줄 설명</span></span></div></div>
     <a class="btn b-red" href="#contact" data-p="스피드트레이닝">스피드트레이닝 상담하기</a>
