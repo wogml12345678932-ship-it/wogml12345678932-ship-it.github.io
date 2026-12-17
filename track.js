@@ -5,7 +5,7 @@
      (다시 기록하려면 btrun.co.kr/?me=0)
  */
 (function () {
-  var GA_ID = 'GTM-PQKQK6DR';
+  var GA_ID = 'GTM-MBLSSJH3';
 
   var q = new URLSearchParams(location.search).get('me');
   function note(t) {
