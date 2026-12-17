@@ -120,9 +120,9 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 @media(min-width:700px){.ngrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .ngrid div{border-top:3px solid var(--red);padding-top:14px}
 .ngrid b{display:block;font-family:var(--display);font-size:clamp(28px,4vw,44px);font-weight:900;letter-spacing:-.03em;line-height:1.15;margin-bottom:4px}
-.ngrid span{color:#b5b5b5;font-size:14px}
-.plist i{font-style:normal}
-.plist i+i::before{content:" · "}
+.ngrid span{color:#d9d9d9;font-size:15px}
+.plist i{font-style:normal;display:inline-flex;align-items:center;gap:7px;margin-right:16px}
+.plist i::before{content:"";width:6px;height:6px;border-radius:50%;background:#e2554a;flex:none}
 
 /* worries */
 .wgrid{display:grid;gap:16px}
@@ -246,8 +246,8 @@ footer a{color:#fff}
  .ngrid b{font-size:28px;color:#fff;margin:0}
  .ngrid>div>span{text-align:end;flex:1 1 9em}
  .ngrid b{flex:none}
- .plist i{display:block;line-height:1.7}
- .plist i+i::before{content:none}
+ .ngrid>div>span.plist{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-start;text-align:start}
+ .plist i{display:flex;margin-right:0;line-height:1.8}
  .ptable .need{white-space:nowrap;font-size:13px}
  .w{padding:20px}.w q{font-size:17px}
  .p .top,.p .body{padding:18px 20px}
@@ -360,8 +360,8 @@ footer a{color:#fff}
 <section class="nums band" aria-label="숫자로 보는 뷰티풀런">
  <div class="in ngrid">
   <div><b>프로그램</b><span class="plist"><i>스피드트레이닝</i><i>전문육상선수반</i><i>초등 취미반</i></span></div>
-  <div><b>국가대표·프로팀</b><span>선수 배출</span></div>
-  <div><b>+600명</b><span>누적 선수</span></div>
+  <div><b>국가대표·프로팀</b><span class="plist"><i>선수 배출</i></span></div>
+  <div><b>+600명</b><span class="plist"><i>누적 선수</i></span></div>
  </div>
 </section>
 
