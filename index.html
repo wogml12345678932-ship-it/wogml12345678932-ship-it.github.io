@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap">
-<link rel="stylesheet" href="/site.css?v=202612170658">
+<link rel="stylesheet" href="/site.css?v=202612170705">
 </head>
 <body>
 
@@ -253,7 +253,7 @@
   </div>
   <form id="f">
    <label for="nm">이름 (학부모님 또는 선수)<input id="nm" placeholder="예) 김OO 학부모"></label>
-   <div><div style="font-weight:700;font-size:14px;margin-bottom:6px">관심 있는 반</div>
+   <div><div style="font-weight:700;font-size:14px;margin-bottom:6px">관심 있는 프로그램</div>
     <div class="chips" id="pk">
      <label><input type="radio" name="pg" value="스피드트레이닝" id="pg1">스피드트레이닝</label>
      <label><input type="radio" name="pg" value="전문육상선수반" id="pg2">전문육상선수반</label>
@@ -293,7 +293,7 @@
   const pg=document.querySelector('input[name=pg]:checked');
   const t=['[뷰티풀런 상담 문의]',
    '이름: '+($('nm').value.trim()||'-'),
-   '관심 반: '+(pg?pg.value:'-'),
+   '관심 프로그램: '+(pg?pg.value:'-'),
    '학년·종목: '+($('ag').value.trim()||'-'),
    $('mm').value.trim()?'문의: '+$('mm').value.trim():''].filter(Boolean).join('\n');
   $('msg').textContent=t;

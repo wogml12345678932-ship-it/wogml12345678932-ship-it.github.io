@@ -317,7 +317,7 @@ main .sec .pdk{margin:0 0 14px;font-size:clamp(18px,2vw,22px);font-weight:800;co
 main .pbody>.btn{justify-self:start;margin-top:0}
 @media(min-width:900px){main .pbody{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:56px}main .sec.wide,main .pbody>.btn{grid-column:1/-1}}
 @media(max-width:699px){main .pdimg{aspect-ratio:4/3;border-radius:0}main .pbody>.btn{justify-self:stretch}}
-main .pdimg:has(img[src*="kids-duo"]){aspect-ratio:3/2}
+main .pdimg:has(img[src*="kids-main"]){aspect-ratio:3/2}main .pdimg img[src*="kids-main"]{object-position:center 45%}@media(max-width:699px){main .pdimg:has(img[src*="kids-main"]){aspect-ratio:1/1}main .pdimg img[src*="kids-main"]{object-position:center 50%}}
 @media(min-width:700px){main .star li img{aspect-ratio:4/3}}
 main .flow li{font-size:16px}
 @media(min-width:900px){main .flow li{font-size:17px}main .chipsx span{font-size:15px}}
@@ -330,3 +330,15 @@ main .prog span{display:block;color:var(--mute);font-size:15px;line-height:1.75}
 main .chipsx span{padding:7px 14px}
 @media(max-width:699px){main .intro{font-size:16px}main .prog li{padding:18px}}
 main .pdimg img[src*="elite-main"]{object-position:center 68%}
+/* mobile polish */
+.p .more{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:4px}
+@media(max-width:699px){
+ .yt{min-height:40px;font-size:13px;padding:0 14px}
+ .tags span{font-size:13px}
+ .star em{font-size:13px}
+}
+@media(max-width:699px){
+ .mid .btns{width:100%;display:grid;gap:10px}
+ #pk{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+ #pk label{width:100%;min-height:48px}
+}
