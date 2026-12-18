@@ -257,13 +257,13 @@ footer a{color:#fff}
  .who{margin:14px 0 20px}.who li{font-size:13px;padding:5px 12px}
  .hero .btns .btn{flex:1}
  .ngrid{grid-template-columns:minmax(0,1fr);gap:0}
- .ngrid>div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-top:0;border-bottom:1px solid #333;padding:14px 0}
- .ngrid>div:last-child{border-bottom:0}
- .ngrid b{font-size:28px;color:#fff;margin:0}
- .ngrid>div>span{text-align:end;flex:1 1 9em}
- .ngrid b{flex:none}
- .ngrid>div>span.plist{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-start;text-align:start}
- .plist i{display:flex;margin-right:0;line-height:1.8}
+ .nums{padding-block:36px}
+ .ngrid>div{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:0;border-bottom:1px solid #333;padding:18px 0;min-height:76px}
+ .ngrid>div:first-child{padding-top:4px}
+ .ngrid>div:last-child{border-bottom:0;padding-bottom:4px}
+ .ngrid b{font-size:clamp(22px,6.6vw,28px);color:#fff;margin:0;flex:none;line-height:1.2;word-break:keep-all}
+ .ngrid>div>span.plist{flex:0 1 auto;display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:start;font-size:15px;line-height:1.4;color:#e6e6e6}
+ .plist i{display:flex;margin-right:0;gap:8px;white-space:nowrap}
  .ptable .need{white-space:nowrap;font-size:13px}
  .w{padding:20px}.w q{font-size:17px}
  .p .top,.p .body{padding:18px 20px}
