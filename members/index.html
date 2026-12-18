@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>회원 전용 | 뷰티풀런 세종러닝센터</title>
+<meta name="description" content="뷰티풀런 회원 전용 페이지입니다. 카카오 계정으로 로그인하세요.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" href="/favicon.png?v=2" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<meta name="theme-color" content="#762020">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap">
+<link rel="stylesheet" href="/site.css?v=202612181130">
+<style>
+.mw{max-width:760px;margin:0 auto}
+.box{border:2px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,32px);display:grid;gap:16px;background:var(--bg)}
+.box h2{font-size:clamp(24px,3.6vw,32px);margin:0}
+.box p{margin:0;color:var(--mute)}
+.kakao{background:#FEE500;color:#191919;border:0;width:100%;max-width:360px;border-radius:12px;font-weight:700}
+.kakao svg{width:20px;height:20px}
+.muted{color:var(--mute);font-size:14px}
+.err{color:light-dark(#b00020,#ff8a8a);font-weight:700;font-size:14px;margin:0}.err:empty{display:none}#jf,#pf{padding:0;background:none;border:0;box-shadow:none}
+.uid{font:13px/1.4 ui-monospace,monospace;background:var(--pale);padding:8px 10px;border-radius:8px;word-break:break-all;user-select:all}
+.posts{display:grid;gap:16px;margin:0;padding:0;list-style:none}
+.post{border:2px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:10px}
+.post h3{font-size:20px}
+.post time{font-size:13px;color:var(--mute)}
+.post .txt{white-space:pre-wrap;margin:0}
+.post iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.sm{min-height:40px;padding:0 16px;font-size:14px}
+.ppl{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.ppl li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.ppl b{font-size:16px}
+.tag2{font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;background:var(--pale)}
+.tag2.ok{background:#e4f3e7;color:#1f6b33}
+.adm{border-color:var(--red)}
+details.adm summary{cursor:pointer;font-weight:800;font-size:18px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<nav class="solid">
+ <div class="in">
+  <a class="logo" href="/">뷰티풀런 <small>세종러닝센터</small></a>
+  <div class="links"><a href="/#programs">프로그램</a><a href="/#reviews">후기</a><a href="/#videos">훈련 영상</a><a href="/#coach">코치진</a><a href="/#faq">자주 묻는 질문</a></div>
+  <button class="btn b-white" id="out" type="button" hidden>로그아웃</button>
+ </div>
+</nav>
+
+<header class="sub band">
+ <div class="in">
+  <p class="crumb"><a href="/">홈</a> › 회원 전용</p>
+  <h1>회원 전용</h1>
+  <p class="for">뷰티풀런 수강생과 학부모님을 위한 공간입니다</p>
+ </div>
+</header>
+
+<main class="band">
+ <div class="mw" style="display:grid;gap:24px">
+
+  <!-- 불러오는 중 -->
+  <section class="box" id="v-load"><p>불러오는 중…</p></section>
+
+  <!-- Firebase 설정 전 -->
+  <section class="box" id="v-setup" hidden>
+   <h2>회원 페이지 준비 중입니다</h2>
+   <p>곧 열립니다. 문의는 <a href="tel:01037606872">010-3760-6872</a> 로 연락 주세요.</p>
+  </section>
+
+  <!-- 로그인 -->
+  <section class="box" id="v-login" hidden>
+   <h2>카카오로 로그인</h2>
+   <p>처음이시면 로그인 후 이름만 적어 주시면 가입 신청이 됩니다. 원장님이 확인 후 승인해 드려요.</p>
+   <button class="btn kakao" id="kakao" type="button">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#191919" d="M12 3C6.48 3 2 6.47 2 10.75c0 2.76 1.86 5.18 4.65 6.55-.2.74-.74 2.7-.85 3.12-.13.52.19.51.4.37.17-.11 2.62-1.78 3.68-2.5.69.1 1.4.15 2.12.15 5.52 0 10-3.47 10-7.75S17.52 3 12 3z"/></svg>
+    카카오 로그인
+   </button>
+   <p class="err" id="lerr" role="alert"></p>
+   <p class="muted">카카오톡 안에서 열었는데 로그인이 안 되면, 오른쪽 위 메뉴에서 <b>다른 브라우저로 열기</b>를 눌러 주세요.</p>
+  </section>
+
+  <!-- 처음 가입: 이름 입력 -->
+  <section class="box" id="v-join" hidden>
+   <h2>가입 신청</h2>
+   <p>수강생 이름과 수강 중인(또는 관심 있는) 프로그램을 알려 주세요.</p>
+   <form id="jf" style="display:grid;gap:16px">
+    <label>수강생 이름 <input id="jn" required maxlength="30" autocomplete="name" placeholder="예: 홍길동"></label>
+    <fieldset style="border:0;padding:0;margin:0;display:grid;gap:8px">
+     <legend style="font-weight:700;font-size:14px;margin-bottom:6px">프로그램</legend>
+     <div class="chips">
+      <label><input type="radio" name="jp" value="스피드트레이닝" required> 스피드트레이닝</label>
+      <label><input type="radio" name="jp" value="전문육상선수반"> 전문육상선수반</label>
+      <label><input type="radio" name="jp" value="초등 취미반"> 초등 취미반</label>
+      <label><input type="radio" name="jp" value="기타"> 기타</label>
+     </div>
+    </fieldset>
+    <button class="btn b-red" type="submit">가입 신청하기</button>
+    <p class="err" id="jerr" role="alert"></p>
+   </form>
+  </section>
+
+  <!-- 승인 대기 -->
+  <section class="box" id="v-wait" hidden>
+   <h2>승인 대기 중이에요</h2>
+   <p><b id="wn"></b> 님의 가입 신청이 접수되었습니다. 원장님이 확인 후 승인하면 이 페이지에서 회원 전용 내용을 보실 수 있어요.</p>
+   <p class="muted">빨리 승인받으시려면 <a href="sms:01037606872">010-3760-6872</a> 로 이름을 문자로 보내 주세요.</p>
+   <details><summary class="muted">회원 번호 (관리자 등록용)</summary><p class="uid" id="wid"></p></details>
+  </section>
+
+  <!-- 관리자 -->
+  <section id="v-admin" hidden style="display:grid;gap:24px">
+   <details class="box adm" open>
+    <summary>가입 승인 <span class="tag2" id="pc">0</span></summary>
+    <ul class="ppl" id="pend"></ul>
+    <p class="muted" id="pend0">승인을 기다리는 회원이 없습니다.</p>
+   </details>
+   <details class="box adm">
+    <summary>새 글 쓰기</summary>
+    <form id="pf" style="display:grid;gap:14px">
+     <label>제목 <input id="pt" required maxlength="100"></label>
+     <label>내용 <textarea id="pb" required maxlength="5000" rows="6"></textarea></label>
+     <label>유튜브 영상 주소 (선택) <input id="pv" type="url" maxlength="300" placeholder="https://youtu.be/..."></label>
+     <button class="btn b-red" type="submit">회원에게 공개하기</button>
+     <p class="err" id="perr" role="alert"></p>
+    </form>
+   </details>
+   <details class="box adm">
+    <summary>전체 회원 <span class="tag2" id="mc">0</span></summary>
+    <ul class="ppl" id="mem"></ul>
+   </details>
+  </section>
+
+  <!-- 회원 전용 글 -->
+  <section id="v-member" hidden style="display:grid;gap:16px">
+   <div class="row"><h2 style="margin:0;font-size:clamp(26px,4vw,36px)">회원 공지·훈련 자료</h2><span class="muted" id="hi"></span></div>
+   <ul class="posts" id="posts"></ul>
+   <p class="muted" id="posts0" hidden>아직 올라온 글이 없습니다.</p>
+  </section>
+
+ </div>
+</main>
+
+<footer class="band" style="padding-block:36px">
+ <div class="in">
+  <b>세종러닝센터 뷰티풀런</b>
+  <div>대표 원재희 · 사업자등록번호 488-21-01878</div>
+  <div>세종 다정중앙로 40 리치타원 208호</div>
+  <div>전화·문자 <a href="tel:01037606872">010-3760-6872</a> · <a href="https://www.instagram.com/bt.run2024/">인스타그램 @bt.run2024</a> · <a href="https://www.youtube.com/@bt.run2024/featured">유튜브 @bt.run2024</a> · <a href="https://naver.me/xzxUa6tv">네이버 플레이스</a></div>
+  <div>회원 정보는 회원 확인과 회원 전용 페이지 운영에만 쓰이며, 탈퇴를 원하시면 위 번호로 연락 주세요.</div>
+ </div>
+</footer>
+
+<div class="mbar">
+ <a class="m1" href="tel:01037606872">전화</a>
+ <a href="sms:01037606872">문자</a>
+ <a href="https://naver.me/xzxUa6tv">위치</a>
+</div>
+
+<script type="module" src="/members/app.js"></script>
+</body>
+</html>

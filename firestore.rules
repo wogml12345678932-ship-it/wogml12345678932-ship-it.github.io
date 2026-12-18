@@ -1,0 +1,53 @@
+rules_version = '2';
+// 뷰티풀런 회원 전용 페이지 보안 규칙
+// Firebase 콘솔 → Firestore Database → 규칙 탭에 이 파일 내용을 그대로 붙여넣고 [게시]를 누르세요.
+//  - users/{uid}  : 회원 정보. 본인과 관리자만 볼 수 있음. 승인(approved)은 관리자만 바꿀 수 있음
+//  - posts/{id}   : 회원 전용 글. 승인된 회원과 관리자만 읽기, 관리자만 쓰기
+//  - admins/{uid} : 관리자 명단. 콘솔에서만 추가(웹에서는 추가 불가)
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn() && exists(/databases/$(db)/documents/admins/$(request.auth.uid));
+    }
+    function isMember() {
+      return signedIn()
+        && exists(/databases/$(db)/documents/users/$(request.auth.uid))
+        && get(/databases/$(db)/documents/users/$(request.auth.uid)).data.approved == true;
+    }
+    function validProfile(d) {
+      return d.name is string && d.name.size() > 0 && d.name.size() <= 30
+        && d.program is string && d.program.size() <= 30
+        && d.kakaoName is string && d.kakaoName.size() <= 60;
+    }
+
+    match /users/{uid} {
+      allow read: if (signedIn() && request.auth.uid == uid) || isAdmin();
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 'program', 'kakaoName', 'approved', 'createdAt'])
+        && request.resource.data.approved == false
+        && request.resource.data.createdAt == request.time
+        && validProfile(request.resource.data);
+      // 본인은 이름·프로그램만 수정 가능 (승인 여부는 못 바꿈)
+      allow update: if isAdmin()
+        || (signedIn() && request.auth.uid == uid
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'program'])
+            && validProfile(request.resource.data));
+      allow delete: if isAdmin() || (signedIn() && request.auth.uid == uid);
+    }
+
+    match /posts/{id} {
+      allow read: if isAdmin() || isMember();
+      allow create, update: if isAdmin()
+        && request.resource.data.title is string && request.resource.data.title.size() <= 100
+        && request.resource.data.body is string && request.resource.data.body.size() <= 5000
+        && request.resource.data.video is string && request.resource.data.video.size() <= 300;
+      allow delete: if isAdmin();
+    }
+
+    match /admins/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if false;
+    }
+  }
+}
