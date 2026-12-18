@@ -57,6 +57,7 @@
    - 발급자(URL): `https://kauth.kakao.com`
    - 클라이언트 보안 비밀번호: 카카오 **Client Secret**
    - 저장
+   - 저장 화면에 나오는 **콜백 URL**(`https://<프로젝트ID>.firebaseapp.com/__/auth/handler`)을 3단계 카카오 Redirect URI에 똑같이 넣었는지 확인
 4. **Authentication → 설정 → 승인된 도메인**에 `btrun.co.kr` 추가
 
 ## 5단계. 홈페이지에 설정값 넣기
@@ -95,5 +96,11 @@ export const firebaseConfig = {
 
 - **카카오톡에서 링크를 열었더니 로그인이 안 돼요** → 카카오톡 인앱 브라우저는 팝업 로그인을 막는 경우가 있습니다. 오른쪽 위 `⋮` → *다른 브라우저로 열기*. (페이지에도 안내 문구가 있습니다.)
 - **"로그인에 실패했어요"** → 카카오 Redirect URI, Firebase 승인된 도메인(`btrun.co.kr`), OIDC 제공업체 ID(`oidc.kakao`)를 다시 확인하세요.
+- **카카오 화면에 오류 코드가 나와요**
+  - `KOE006`: 카카오 Redirect URI가 Firebase 콜백 URL과 다릅니다. 한 글자도 틀리지 않게 다시 붙여넣으세요.
+  - `KOE205`: 동의항목에서 **닉네임**이 설정되지 않았습니다.
+  - `KOE010` / `KOE101`: Client Secret 또는 REST API 키가 틀렸거나, Client Secret 활성화 상태가 "사용 안 함"입니다.
+- **Firebase 오류 `auth/unauthorized-domain`** → Authentication → 설정 → 승인된 도메인에 `btrun.co.kr` 추가
+- **Firebase 오류 `auth/operation-not-allowed`** → OpenID Connect 제공업체가 "사용 설정"되지 않았거나 ID가 `oidc.kakao`가 아닙니다.
 - **승인했는데 글이 안 보여요** → 회원이 페이지를 새로고침하면 보입니다.
 - **회원 탈퇴 요청** → 관리 화면 *전체 회원*에서 "승인 취소" 후, Firestore `users` 에서 해당 문서를 삭제하고 Authentication → 사용자 목록에서도 삭제하세요.
